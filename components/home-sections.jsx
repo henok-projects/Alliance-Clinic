@@ -1,0 +1,21 @@
+import Link from "next/link";
+import Icon from "./icons";
+import ServiceGrid from "./service-grid";
+
+const stats = [["users", "Family-focused", "Care for all ages"], ["users", "Specialist team", "Coordinated consultations"], ["scope", "On-site diagnostics", "Lab, ultrasound & X-ray"], ["check", "Amharic & English", "Clear, respectful communication"]];
+
+export function Hero() {
+  return <section className="hero" aria-labelledby="hero-heading"><img className="hero-image" src="/alliance/clinic-3.jpg" alt="Clinician providing an ultrasound examination" /><div className="container hero-inner"><div className="hero-grid"><div className="hero-copy"><span className="eyebrow">Alliance Internal Medicine Specialty Clinic</span><h1 id="hero-heading">Your Health. <span>Our Commitment.</span></h1><p>Compassionate, patient-centered healthcare for individuals and families in Addis Ababa—bringing consultations, diagnostics, and ongoing care together in one place.</p><div className="action-row"><Link href="/services" className="button button-lg">Explore Services<Icon name="arrow" size={18} /></Link><Link href="/contact#appointment-section" className="button button-lg button-outline-light">Book an Appointment</Link></div></div></div></div><span className="scroll-cue" aria-hidden="true"><i /></span></section>;
+}
+
+export function ServicesIntro() {
+  return <section className="section section-soft"><div className="container"><div className="section-heading"><h2>Specialized <span>Medical Care</span></h2><i className="heading-rule" /><p>From preventive check-ups to specialist consultations and diagnostics, our services are designed to support your health at every stage.</p></div><ServiceGrid /><div className="section-action"><Link href="/services" className="button button-lg">View All Services</Link></div></div></section>;
+}
+
+export function AboutTeaser() {
+  return <section className="section about-home"><div className="container"><div className="about-grid"><div className="about-photo"><i className="circle tl" /><i className="circle br" /><img src="/alliance/clinic-1.jpg" alt="Alliance clinic team with ultrasound equipment" /></div><div className="about-copy"><div><span className="eyebrow" style={{ background: "var(--red-100)", color: "var(--red-600)" }}>About Alliance</span><h2>Care that listens, guides, and <span>stays with you</span></h2><i className="heading-rule left" /></div><p>Alliance Internal Medicine Specialty Clinic brings general practice, specialist care, and advanced diagnostics under one roof so patients and families can access coordinated care with confidence.</p><p>Our multidisciplinary team is committed to clear communication, respectful care, and practical next steps—whether you visit us for a routine check-up, a health concern, or ongoing follow-up.</p><div className="feature-list">{["Expert medical team", "Modern diagnostics", "Multilingual care", "Family-friendly service"].map((item) => <span key={item}><i />{item}</span>)}</div><Link href="/about" className="button button-lg">Learn About Our Clinic</Link></div></div><div className="stat-grid">{stats.map(([icon, value, label]) => <div className="stat-card" key={label}><Icon name={icon} size={32} /><strong>{value}</strong><span>{label}</span></div>)}</div></div></section>;
+}
+
+export function CallToAction() {
+  return <section className="cta"><div className="container cta-grid"><div className="cta-copy"><h2>Expert care starts with one conversation.</h2><p>Whether you need a check-up, specialist consultation, diagnostics, or continuing care, our team is ready to help you take the next step.</p><div className="action-row"><Link className="button button-lg button-white" href="/contact#appointment-section">Book an Appointment</Link><Link className="button button-lg button-outline-light" href="/contact">Contact Us</Link></div></div><div className="cta-panel"><div className="cta-panel-grid"><div><h3>Location</h3><p>Ayat 49</p><p>In front of Hosea Real State, Addis Ababa</p></div><div><h3>Working Hours</h3><p>Monday – Friday: 8:00 AM – 6:00 PM</p><p>Saturday: 8:00 AM – 4:00 PM</p></div><div><h3>Call Us</h3><p><a href="tel:+251966121020">+251 966 121 020</a></p></div><div><h3>Email</h3><p><a href="mailto:info@alliancespecialityclinic.com">info@alliancespecialityclinic.com</a></p></div></div></div></div></section>;
+}
