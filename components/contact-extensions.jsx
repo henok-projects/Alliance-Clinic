@@ -1,0 +1,18 @@
+"use client";
+
+import { Box, Button, Chip, Container, Paper, Stack, Typography } from "@mui/material";
+import Icon from "./icons";
+
+const steps = [
+  ["01", "Choose your visit", "Call us, use the appointment form, or visit during clinic hours for appropriate care."],
+  ["02", "Prepare your details", "Bring previous results, current medicines, and any questions you would like to discuss."],
+  ["03", "Meet your care team", "Receive a thoughtful assessment, clear explanations, and diagnostic support when needed."],
+  ["04", "Understand next steps", "Leave with practical guidance on treatment, follow-up, or referral arrangements."],
+];
+
+export default function ContactExtensions() {
+  return <>
+    <Box component="section" sx={{ py: { xs: 1, md: 2 } }}><Container><Paper elevation={0} sx={{ overflow: "hidden", borderRadius: 3, bgcolor: "#123957", color: "common.white" }}><Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0, .85fr) minmax(0, 1.65fr)" } }}><Box sx={{ p: { xs: 3, md: 4.5 }, background: "linear-gradient(135deg, #087e8b, #07545d)" }}><Chip label="Planning your visit" size="small" sx={{ bgcolor: "rgba(255,255,255,.16)", color: "common.white", fontWeight: 800 }} /><Typography component="h2" variant="h3" sx={{ mt: 2, color: "common.white", fontFamily: "var(--font-display)" }}>Care should feel clear from the first call.</Typography><Typography sx={{ mt: 1.5, lineHeight: 1.75, color: "rgba(255,255,255,.86)" }}>Our team helps patients and families plan a visit with the information they need.</Typography><Button component="a" href="tel:+251966121020" variant="contained" color="secondary" sx={{ mt: 3 }}>Call +251 966 121 020</Button></Box><Box sx={{ p: { xs: 2.5, md: 4 }, display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>{steps.map(([number, title, text]) => <Stack direction="row" spacing={1.5} key={number}><Typography fontWeight={900} sx={{ color: "#8ee5e1", fontSize: "1.15rem" }}>{number}</Typography><Box><Typography component="h3" fontWeight={900}>{title}</Typography><Typography variant="body2" sx={{ mt: .45, color: "rgba(255,255,255,.78)", lineHeight: 1.6 }}>{text}</Typography></Box></Stack>)}</Box></Box></Paper></Container></Box>
+    <Box component="section" sx={{ py: { xs: 5, md: 7 } }}><Container><Box sx={{ maxWidth: 780, mx: "auto", textAlign: "center", mb: 4 }}><Chip label="Patient support" color="primary" size="small" sx={{ mb: 1.5, fontWeight: 800 }} /><Typography component="h2" variant="h2" sx={{ fontSize: { xs: "2.1rem", md: "2.8rem" } }}>Helpful details before you arrive</Typography><Typography color="text.secondary" sx={{ mt: 1.5, lineHeight: 1.75 }}>A few simple preparations can help your consultation start smoothly.</Typography></Box><Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 2.25 }}>{[["pin", "Find us easily", "Visit us at Ayat 49, in front of Hosea Real State, Addis Ababa."], ["clock", "Choose a convenient time", "Monday–Friday: 8:00 AM–6:00 PM. Saturday: 8:00 AM–4:00 PM."], ["mail", "Ask before you visit", "Email your non-urgent question and our team will respond using the address you provide."]].map(([icon, title, text]) => <Paper component="article" elevation={0} key={title} sx={{ p: 3, textAlign: "center", border: "1px solid #e0eaee" }}><Box sx={{ color: "primary.main" }}><Icon name={icon} size={30} /></Box><Typography component="h3" variant="h6" sx={{ mt: 1.4 }}>{title}</Typography><Typography variant="body2" color="text.secondary" sx={{ mt: 1, lineHeight: 1.7 }}>{text}</Typography></Paper>)}</Box></Container></Box>
+  </>;
+}
