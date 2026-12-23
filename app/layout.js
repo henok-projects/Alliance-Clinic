@@ -1,6 +1,7 @@
 import "./globals.css";
 import MaterialProvider from "@/components/material-provider";
 import ScrollEffects from "@/components/scroll-effects";
+import ClinicAssistant from "@/components/clinic-assistant";
 import { clinic, siteUrl } from "@/lib/site-config";
 
 export const metadata = {
@@ -28,7 +29,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body><a className="skip-link" href="#main-content">Skip to main content</a><MaterialProvider>{children}<ScrollEffects /></MaterialProvider></body>
+      <body><a className="skip-link" href="#main-content">Skip to main content</a><MaterialProvider>{children}<ScrollEffects /><ClinicAssistant /></MaterialProvider></body>
     </html>
   );
 }

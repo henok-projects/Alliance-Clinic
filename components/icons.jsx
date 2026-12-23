@@ -3,6 +3,7 @@ const paths = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   "chevron-down": <path d="m6 9 6 6 6-6" />,
+  message: <><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-3.6A3 3 0 0 1 3 15V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8Z" /><path d="M8 10h8M8 14h5" /></>,
   flask: <><path d="M9 3h6M10 3v6.4L4.7 19.1A1.4 1.4 0 0 0 6 21h12a1.4 1.4 0 0 0 1.3-1.9L14 9.4V3" /><path d="M8 15h8" /></>,
   blood: <><path d="M12 3S6.5 9.4 6.5 14a5.5 5.5 0 0 0 11 0C17.5 9.4 12 3 12 3Z" /><path d="M9.5 15.5c.5 1.1 1.4 1.7 2.5 1.8" /></>,
   scope: <><path d="M9 3h4v4H9zM11 7v5a4 4 0 1 1-4 4" /><path d="M8 18h10M17 21H6M13 12h4l3 5" /></>,
