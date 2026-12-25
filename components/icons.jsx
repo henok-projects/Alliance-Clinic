@@ -1,4 +1,9 @@
 const paths = {
+ eye:<><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></>,
+  calendar:<><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5"/></>,
+  file:<><path d="M13 2H5v20h14V8zM13 2v6h6M9 13h6M9 17h4"/></>,
+  lock:<><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></>,
+
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,

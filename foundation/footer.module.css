@@ -1,0 +1,126 @@
+footer.footer {
+  background: var(--shell);
+  color: #ced0d8;
+  line-height: 1.65;
+  font-size: 0.96rem;
+}
+.footer .columns,
+.footer .base {
+  width: var(--frame);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.35fr 0.74fr 1fr 1.45fr;
+  gap: clamp(22px, 3.1vw, 55px);
+  padding: 50px 0 62px;
+}
+.footer .columns h2 {
+  font:
+    700 1.22rem/1.4 var(--body),
+    var(--am-body),
+    sans-serif;
+  color: white;
+  letter-spacing: normal;
+  border-bottom: 2px solid #d33247;
+  padding-bottom: 12px;
+  width: fit-content;
+  margin: 0 0 17px;
+}
+.footer .columns a,
+.footer .base a,
+.footer .columns p {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 400;
+  display: flex;
+}
+.footer .columns a:not(.brand):hover,
+.footer .base a:hover {
+  color: white;
+  text-decoration: underline;
+}
+.footer a:focus-visible {
+  outline-color: white;
+}
+.footer .columns .brand {
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.brand img {
+  border-radius: 50%;
+  background: white;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.brand strong {
+  display: block;
+  color: white;
+  font-size: 1.25rem;
+}
+.footer .contact a,
+.contact > div {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 6px 0;
+}
+.contact svg {
+  color: #ef5166;
+  flex-shrink: 0;
+  margin-top: 3px;
+  width: 21px;
+  height: 21px;
+}
+.columns > *,
+.contact span {
+  min-width: 0;
+}
+.footer .base {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 14px;
+  border-top: 1px solid #404147;
+}
+@media (max-width: 1100px) {
+  .footer .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 42px;
+  }
+  .columns > nav:first-of-type {
+    order: 3;
+  }
+  .columns > nav:last-of-type {
+    order: 4;
+  }
+}
+@media (max-width: 640px) {
+  .footer .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 16px;
+    padding-block: 40px;
+  }
+  .columns > div {
+    grid-column: 1/-1;
+  }
+  .footer .columns h2 {
+    font-size: 1.08rem;
+  }
+  .footer nav a {
+    padding-block: 6px;
+  }
+}
+
+.footer .contact {
+  overflow-wrap: anywhere;
+}
+.footer .columns .brand img {
+  width: 58px;
+}
+.footer .columns h2:lang(am) {
+  font: 700 1.1rem/1.6 var(--am-body);
+}
+
+.brand strong:lang(en) {
+  letter-spacing: 0.1em;
+}

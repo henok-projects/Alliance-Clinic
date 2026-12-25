@@ -1,0 +1,119 @@
+section.stats {
+  padding: clamp(42px, 5vw, 78px) 0;
+  color: white;
+  background: linear-gradient(115deg, var(--ink), var(--alliance-blue));
+  text-align: center;
+}
+.stats > div,
+.purpose > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 34px auto 0;
+}
+.stats > div {
+  width: var(--frame);
+}
+.stats > div > div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  border: 1px solid #ffffff45;
+  border-radius: 16px;
+  padding: 28px 8px;
+  background: #ffffff0d;
+  font-weight: 600;
+}
+.stats strong {
+  font: 700 clamp(2.6rem, 5vw, 4.6rem)/1.05 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.stats svg {
+  color: #ffc0cb;
+}
+.stats h2,
+.purpose h2 {
+  text-align: center;
+}
+.list,
+.purpose {
+  width: var(--frame);
+  margin: auto;
+}
+section.list {
+  padding: 56px 0;
+}
+.list ol {
+  columns: 2;
+  column-gap: 5%;
+  padding: 0;
+  list-style: none;
+  margin-top: 30px;
+}
+.list li {
+  break-inside: avoid;
+  border-top: 1px solid var(--line);
+}
+.list li a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1.7;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 0;
+}
+.list li a:hover span {
+  text-decoration: underline;
+}
+.list b {
+  color: var(--crimson);
+  min-width: 30px;
+  font-family: var(--body);
+}
+.list small {
+  display: block;
+  color: var(--slate);
+  font-size: 0.94rem;
+}
+.purpose > div {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+.purpose svg,
+.facility svg {
+  color: var(--crimson);
+  flex: none;
+}
+.purpose h3 {
+  margin-top: 14px;
+}
+.facility ul {
+  padding: 0;
+}
+.facility li {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+.facility svg {
+  margin-top: 5px;
+}
+@media (max-width: 760px) {
+  .stats > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stats > div > div {
+    font-size: 0.92rem;
+    padding: 18px 6px;
+  }
+  .list ol {
+    columns: 1;
+  }
+  .purpose > div {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
