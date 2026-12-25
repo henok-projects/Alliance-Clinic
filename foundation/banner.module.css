@@ -124,7 +124,7 @@
 .controls {
   position: absolute;
   z-index: 2;
-  right: max(6%, calc((100% - 1220px) / 2));
+  right: max(220px, calc((100% - 1220px) / 2));
   bottom: 36px;
   display: flex;
   align-items: center;
@@ -183,7 +183,8 @@
   }
   .controls {
     left: 5.5%;
-    right: 5.5%;
+    right: calc(70px + env(safe-area-inset-right));
+    gap: 6px;
     bottom: calc(82px + env(safe-area-inset-bottom));
   }
   .controls > span {

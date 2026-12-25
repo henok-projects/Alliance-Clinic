@@ -1,4 +1,5 @@
 "use client";
+import { categories } from "./catalog";
 import Icon from "@/components/icons";
 import { Art } from "./art";
 import { usePathname } from "next/navigation";
@@ -11,6 +12,11 @@ type Props = { lang: Lang };
 export function Switch({ lang }: Props) {
   const path = usePathname();
   useEffect(() => {
+    if (
+      path.endsWith("/services") &&
+      categories.some((id) => location.hash === "#" + id)
+    )
+      location.replace(path + "/" + location.hash.slice(1));
     if (path.endsWith("/contact") && location.hash === "#appointment-section")
       location.replace("/" + lang + "/appointment");
   }, [path, lang]);

@@ -26,8 +26,8 @@ export function Banner({
       alt=""
       fill
       sizes="100vw"
-      preload={first}
-      loading={first ? undefined : "lazy"}
+      fetchPriority={first ? "high" : "low"}
+      loading={first ? "eager" : "lazy"}
     />
   );
   return (

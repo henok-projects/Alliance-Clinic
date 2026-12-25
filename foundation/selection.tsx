@@ -16,6 +16,7 @@ export function takeSelection() {
 export function Request({ lang, id }: { lang: Lang; id: Category }) {
   return (
     <Link
+      prefetch={false}
       className={s.primary}
       href={"/" + lang + "/appointment"}
       onNavigate={() => {
@@ -38,6 +39,7 @@ export function ShellRequest({
   const id = categories.find((value) => path.endsWith("/services/" + value));
   return (
     <Link
+      prefetch={false}
       className={s.primary}
       href={"/" + lang + "/appointment"}
       onNavigate={() => {

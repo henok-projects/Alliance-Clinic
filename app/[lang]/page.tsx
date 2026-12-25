@@ -1,3 +1,5 @@
+import { metadataFor } from "@/foundation/metadata";
+export const generateMetadata = metadataFor("home");
 import { Metrics, Directory } from "@/foundation/overview";
 import Icon from "@/components/icons";
 import { Art } from "@/foundation/art";
@@ -9,23 +11,8 @@ import { copy, clinic, request } from "@/foundation/content";
 import { VisitInfo } from "@/foundation/visit-info";
 import { Journey, Finder, Hours } from "@/foundation/controls";
 import s from "@/foundation/home.module.css";
-import { siteUrl } from "@/lib/site-config";
+
 type Props = { params: Promise<{ lang: string }> };
-export async function generateMetadata({ params }: Props) {
-  const lang = (await params).lang === "am" ? "am" : "en",
-    c = copy[lang];
-  return {
-    metadataBase: new URL(siteUrl),
-    title: c.title + " · " + c.city,
-    description: c.headline + " " + c.accent,
-    robots: { index: false, follow: false },
-    alternates: {
-      canonical: siteUrl + "/" + lang,
-      languages: { en: siteUrl + "/en", am: siteUrl + "/am" },
-    },
-    icons: { icon: "/alliance/logo.png" },
-  };
-}
 export default async function Home({ params }: Props) {
   const lang = (await params).lang === "am" ? "am" : "en",
     c = copy[lang],

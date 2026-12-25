@@ -10,6 +10,7 @@ try {
     "foundation/booking.ts",
     "foundation/hours.ts",
     "foundation/search.ts",
+    "foundation/guide.ts",
     "--module",
     "commonjs",
     "--target",
@@ -21,12 +22,15 @@ try {
   const { today, slots, ethiopic, invalidField } = require(
     join(dir, "booking.js"),
   );
-  const { time } = require(join(dir, "hours.js"));
+  const { time, status } = require(join(dir, "hours.js"));
   const { normalize, findServices } = require(join(dir, "search.js"));
   const { clinic } = require(join(dir, "content.js"));
   const now = new Date("2030-01-04T21:00:00Z");
   assert.equal(today(now), "2030-01-05");
   assert.equal(today(new Date(+now - 1)), "2030-01-04");
+  assert.match(status(new Date("2030-01-05T12:59:00Z"), "en"), /4:00/);
+  assert.match(status(new Date("2030-01-05T13:00:00Z"), "en"), /Monday/);
+  assert.match(status(new Date("2030-01-06T09:00:00Z"), "en"), /Monday/);
   assert.deepEqual(slots("2030-01-06", now), []);
   assert.equal(slots("2030-01-05", now).at(-1), "15:00");
   assert.equal(slots("2030-01-07", now).at(-1), "17:00");
@@ -62,7 +66,20 @@ try {
     invalidField({ type: "feedback", message: "Test", mayContact: true }),
     "email",
   );
-  console.log("Stage 4 checks passed");
+  const { urgent } = require(join(dir, "guide.js"));
+  for (const msg of [
+    "Chest pain",
+    "I can't breathe",
+    "ደረቴ ያመኛል",
+    "መተንፈስ አልችልም",
+  ])
+    assert(urgent(msg));
+  assert(!urgent("hours"));
+  assert.equal(
+    invalidField({ ...data, mayContact: "false" }, now),
+    "mayContact",
+  );
+  console.log("Clinic checks passed");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

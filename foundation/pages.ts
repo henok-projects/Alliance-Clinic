@@ -38,6 +38,7 @@ export const text = {
     contact: "Contact Alliance",
     privacy: "Your information",
     notice: [
+      "Care Guide answers clinic questions. An optional provider may classify questions outside Ethiopia if enabled. Leave out personal information. We count requests for one minute to limit abuse.",
       "We use your contact details to respond to requests. A visit request also includes your service choice and preferred date and time. Sending a request does not book an appointment.",
       "Send only what we need to contact you. Leave out medical records, sensitive details and urgent concerns. Email delivery may involve a provider outside Ethiopia.",
       "Feedback can be anonymous. Permission to contact you and permission to publish an anonymised excerpt are separate choices. Both are optional.",
@@ -76,6 +77,7 @@ export const text = {
     contact: "አላያንስን ያግኙ",
     privacy: "የግል መረጃዎ",
     notice: [
+      "የክሊኒኩ መመሪያ ጥያቄዎችን ለመመደብ ከኢትዮጵያ ውጭ ያለ አቅራቢ ሊጠቀም ይችላል። የግል መረጃ አይላኩ። ብዙ ጥያቄዎችን ለመገደብ ለአንድ ደቂቃ እንቆጥራለን።",
       "መረጃዎን ለጥያቄዎ ምላሽ ለመስጠት እንጠቀማለን። የቀጠሮ ጥያቄ የአገልግሎት ምርጫዎን፣ ቀንና ሰዓትን ያካትታል። ጥያቄ መላክ ቀጠሮ መረጋገጡን አያሳይም።",
       "እርስዎን ለማግኘት የሚያስፈልገውን ብቻ ይላኩ። የሕክምና መዝገብ፣ ሚስጥራዊ ዝርዝርና አስቸኳይ ጥያቄ አይላኩ። ኢሜይል ከኢትዮጵያ ውጭ ባለ አቅራቢ ሊተላለፍ ይችላል።",
       "ስምዎን ሳይገልጹ አስተያየት መስጠት ይችላሉ። እንድናነጋግርዎትና ስምዎን ሳንጠቅስ አስተያየትዎን እንድናትም የሚሰጡት ፈቃድ የተለያየና በፈቃድዎ ነው።",

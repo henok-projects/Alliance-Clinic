@@ -1,3 +1,5 @@
+import { answers } from "./answers";
+import { Panel } from "./panel";
 import Image from "next/image";
 import Icon from "@/components/icons";
 import { clinic, copy, type Lang } from "./content";
@@ -128,6 +130,12 @@ export function Footer({ lang }: { lang: Lang }) {
       <div className={s.base}>
         <a href={base + "/privacy"}>{l.privacy}</a>
         <a href="#top">{c.top} ↑</a>
+      </div>
+      <div className={s.shortcuts}>
+        <a href={"tel:" + clinic.phone} aria-label={c.call} title={c.phone}>
+          <Icon name="phone" size={25} />
+        </a>
+        <Panel lang={lang} replies={answers(lang)} />
       </div>
     </footer>
   );

@@ -568,7 +568,7 @@
   .viewport {
     flex: 1;
     overflow: auto;
-    scroll-padding: 16px;
+    scroll-padding: 16px 0 134px;
   }
   .bar {
     display: flex;
@@ -578,7 +578,7 @@
     justify-content: space-evenly;
     background: var(--paper);
     border-top: 1px solid var(--line);
-    padding: 8px 4% calc(8px + env(safe-area-inset-bottom));
+    padding: 8px calc(72px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) 4%;
     gap: 10px;
   }
   .bar a {
@@ -635,7 +635,7 @@
   font-size: 17px;
 }
 
-.root body:has(form[data-kind="appointment"]) .bar a:last-child,
+.root body:has(form[data-kind="appointment"]) .bar,
 .root body:has(form[data-kind="appointment"]) .header .primary {
   display: none;
 }
@@ -960,5 +960,19 @@
   }
   .contactBar svg {
     width: 15px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header .switcher {
+    white-space: nowrap;
+  }
+  .hours {
+    padding-right: 48px;
+  }
+}
+@media (max-width: 365px), (max-width: 760px) and (max-height: 780px) {
+  .actions .secondary {
+    max-width: calc(100% - 54px);
   }
 }

@@ -23,7 +23,7 @@ const nextConfig = {
       ["am", "en"].map((lang) => ({
         source: "/" + source,
         destination: "/" + lang + "/" + target,
-        permanent: false,
+        permanent: ["departments","doctors","gallery"].includes(source),
         ...(lang === "am"
           ? { has: [{ type: "cookie", key: "alliance-language", value: "am" }] }
           : {}),

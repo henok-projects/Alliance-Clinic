@@ -475,3 +475,9 @@
     flex: auto;
   }
 }
+
+@media (scripting: none) {
+  .form > :not(noscript) {
+    display: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { siteUrl, indexable } from "@/lib/site-config";
 import { Footer } from "@/foundation/footer";
 import Icon from "@/components/icons";
 import { ShellRequest } from "@/foundation/selection";
@@ -19,19 +20,19 @@ const body = localFont({
   variable: "--body",
 });
 const amDisplay = localFont({
-  src: "../../node_modules/@fontsource-variable/noto-serif-ethiopic/files/noto-serif-ethiopic-ethiopic-wght-normal.woff2",
-  weight: "400 600",
+  src: "../../foundation/fonts/serif.woff2",
+  weight: "500",
   variable: "--am-display",
-  preload: false,
+  preload: true,
 });
 const amBody = localFont({
-  src: "../../node_modules/@fontsource-variable/noto-sans-ethiopic/files/noto-sans-ethiopic-ethiopic-wght-normal.woff2",
-  weight: "400 700",
+  src: "../../foundation/fonts/sans.woff2",
+  weight: "400",
   variable: "--am-body",
-  preload: false,
+  preload: true,
 });
 export const metadata = {
-  robots: { index: false, follow: false },
+  robots: { index: indexable, follow: indexable },
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://alliancespecialityclinic.com",
   ),
@@ -62,6 +63,24 @@ export default async function Layout({
       ].join(" ")}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "MedicalClinic",
+              "@id": siteUrl + "/#clinic",
+              url: siteUrl,
+              ...(clinic.verified
+                ? {
+                    name: copy.en.title,
+                    telephone: clinic.phone,
+                    email: clinic.email,
+                  }
+                : {}),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <div className={s.viewport}>
           <div id="top" />
           <a className={s.skip} href="#main">
@@ -85,7 +104,7 @@ export default async function Layout({
           </div>
           <header className={s.header}>
             <div className={s.wrap}>
-              <a href={"/" + lang} className={s.brand} aria-label={c.title}>
+              <a href={"/" + lang} className={s.brand}>
                 <Image src="/alliance/logo.png" width={72} height={72} alt="" />
                 <span>
                   <strong>{lang === "am" ? "አላያንስ" : "ALLIANCE"}</strong>
@@ -112,10 +131,6 @@ export default async function Layout({
           <Footer lang={lang} />
         </div>
         <div className={s.bar}>
-          <a href={"tel:" + clinic.phone}>
-            <Icon name="phone" size={19} />
-            {c.phone}
-          </a>
           <ShellRequest lang={lang} short />
         </div>
       </body>

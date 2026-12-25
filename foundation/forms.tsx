@@ -257,6 +257,7 @@ function Form({ lang, type }: Props & { type: Kind }) {
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -265,7 +266,9 @@ function Form({ lang, type }: Props & { type: Kind }) {
         fail(body.field);
         return;
       }
-      show(res.ok && body.ok ? "done" : "failed");
+      show(
+        res.ok && body.ok ? "done" : res.status === 504 ? "unknown" : "failed",
+      );
     } catch {
       show("unknown");
     }
@@ -296,6 +299,14 @@ function Form({ lang, type }: Props & { type: Kind }) {
       method="post"
       autoComplete="off"
     >
+      <noscript>
+        <p>
+          {lang === "am"
+            ? "ቅጹን ለመላክ JavaScript ያስፈልጋል።"
+            : "This form needs JavaScript. You can call the clinic instead."}
+        </p>
+        <a href={"tel:" + clinic.phone}>{clinic.number}</a>
+      </noscript>
       <input
         className={s.trap}
         aria-hidden="true"

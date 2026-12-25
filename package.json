@@ -6,17 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint app foundation components lib tests next.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/stage4.cjs && node --experimental-strip-types tests/delivery.mjs"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@fontsource-variable/figtree": "5.3.1",
     "@fontsource-variable/newsreader": "5.3.1",
     "@fontsource-variable/noto-sans-ethiopic": "5.3.1",
     "@fontsource-variable/noto-serif-ethiopic": "5.3.1",
-    "@mui/material": "^9.6.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -24,8 +22,16 @@
   "devDependencies": {
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",
+    "axe-core": "4.14.1",
+    "chrome-launcher": "1.2.3",
+    "eslint": "9.39.5",
+    "lighthouse": "13.9.1",
     "playwright-core": "1.66.1",
     "prettier": "3.10.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   }
 }

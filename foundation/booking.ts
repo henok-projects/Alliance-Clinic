@@ -41,6 +41,22 @@ export function ethiopic(day: string) {
 export function invalidField(data: Record<string, unknown>, now = new Date()) {
   const text = (key: string) =>
     typeof data[key] === "string" ? data[key].trim() : "";
+  for (const key of ["mayContact", "mayPublish"])
+    if (key in data && typeof data[key] !== "boolean") return key;
+  for (const key of [
+    "name",
+    "email",
+    "phone",
+    "date",
+    "service",
+    "time",
+    "website",
+  ])
+    if (
+      key in data &&
+      (typeof data[key] !== "string" || /[\r\n\0]/.test(data[key]))
+    )
+      return key;
   if (data.website) return "website";
   if (
     typeof data.type !== "string" ||
