@@ -3,7 +3,7 @@ export const generateMetadata = metadataFor("home");
 import { Metrics, Directory } from "@/foundation/overview";
 import Icon from "@/components/icons";
 import { Art } from "@/foundation/art";
-import { Banner } from "@/foundation/banner";
+import { Ring } from "@/foundation/ring";
 import { services } from "@/foundation/services";
 import { text } from "@/foundation/pages";
 import Image from "next/image";
@@ -41,47 +41,27 @@ export default async function Home({ params }: Props) {
   );
   return (
     <main id="main">
-      <Banner
-        lang={lang}
-        home
-        label={c.motto}
-        title={
-          <>
-            {c.headline} <em>{c.accent}</em>
-          </>
-        }
-      >
-        {actions}
-        <Hours lang={lang} />
-      </Banner>
-      <section className={s.care} id="care">
-        <div className={s.wrap}>
-          <div className={s.findTitle}>
-            <h2>{c.care}</h2>
-            <a href={"/" + lang + "/services"}>{c.all} →</a>
-          </div>
-          <Finder lang={lang} />
+      <div className={s.hero} data-home="true" data-ring-hero>
+        <div className={s.intro}>
+          <div className={s.motto}>{c.motto}</div>
+          <h1>
+            {lang === "en" ? (
+              <>
+                <span>Consultation</span>,<br />
+                <span>tests</span> and <span>follow-up</span>,
+              </>
+            ) : (
+              <>
+                <span>ምክክር</span>፣ <span>ምርመራ</span>ና <span>ክትትል</span>
+              </>
+            )}{" "}
+            <em>{c.accent}</em>
+          </h1>
+          {actions}
+          <Hours lang={lang} />
         </div>
-      </section>
-      <Metrics lang={lang} />
-      <section className={s.directory}>
-        <div className={s.wrap}>
-          <h2>{t.browse}</h2>
-          <div>
-            {services.map((v) => (
-              <a href={base + "/services/" + v.id} key={v.id}>
-                <Art id={v.id} />
-                <div>
-                  <strong>{v[lang].name}</strong>
-                  <p>{v[lang].summary}</p>
-                </div>
-                <Icon name="arrow" size={22} />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-      <Directory lang={lang} />
+        <Ring />
+      </div>
       <Journey lang={lang} />
       <section className={s.inside}>
         <div className={s.wrap}>
@@ -110,6 +90,34 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
+      <section className={s.care} id="care">
+        <div className={s.wrap}>
+          <div className={s.findTitle}>
+            <h2>{c.care}</h2>
+            <a href={"/" + lang + "/services"}>{c.all} →</a>
+          </div>
+          <Finder lang={lang} />
+        </div>
+      </section>
+      <Metrics lang={lang} />
+      <section className={s.directory}>
+        <div className={s.wrap}>
+          <h2>{t.browse}</h2>
+          <div>
+            {services.map((v) => (
+              <a href={base + "/services/" + v.id} key={v.id}>
+                <Art id={v.id} />
+                <div>
+                  <strong>{v[lang].name}</strong>
+                  <p>{v[lang].summary}</p>
+                </div>
+                <Icon name="arrow" size={22} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Directory lang={lang} />
       <VisitInfo lang={lang} link />
       <section className={s.reach}>
         <div className={s.wrap}>

@@ -1,19 +1,17 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import type { Lang } from "./content";
-import { Slides } from "./slides";
+
 import s from "./banner.module.css";
 
 export function Banner({
-  lang,
-  home = false,
   photo = 1,
   label,
   title,
   children,
 }: {
   lang: Lang;
-  home?: boolean;
+
   photo?: 1 | 2;
   label: ReactNode;
   title: ReactNode;
@@ -31,15 +29,8 @@ export function Banner({
     />
   );
   return (
-    <div className={s.banner} data-home={home}>
-      {home ? (
-        <Slides lang={lang}>
-          {image(1)}
-          {image(2, false)}
-        </Slides>
-      ) : (
-        image(photo)
-      )}
+    <div className={s.banner} data-home="false">
+      {image(photo)}
       <div className={s.inner}>
         <div className={s.label}>{label}</div>
         <h1>{title}</h1>

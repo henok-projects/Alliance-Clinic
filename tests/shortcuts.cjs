@@ -22,14 +22,10 @@ const base = "http://127.0.0.1:3078";
           height: width === 320 ? 720 : 844,
         });
         const valid = await chat.evaluate((button) => {
-          const call = button.previousElementSibling;
-          const a = call.getBoundingClientRect(),
-            b = button.getBoundingClientRect();
           return (
-            call.getAttribute("href") === "tel:+251966121020" &&
-            a.bottom < b.top &&
-            a.right === b.right &&
-            [call, button].every((el) => {
+            button.parentElement.querySelectorAll(":scope > a,:scope > button")
+              .length === 1 &&
+            [button].every((el) => {
               const r = el.getBoundingClientRect();
               return (
                 r.width >= 44 &&
@@ -68,7 +64,7 @@ const base = "http://127.0.0.1:3078";
       }
     }
     console.log(
-      "30 routes, 3 widths, phone link and both languages of chat passed",
+      "30 routes, 3 widths, single floating guide and both languages of chat passed",
     );
   } finally {
     await browser.close();

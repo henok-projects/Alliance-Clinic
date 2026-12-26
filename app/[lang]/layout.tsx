@@ -130,9 +130,6 @@ export default async function Layout({
           {children}
           <Footer lang={lang} />
         </div>
-        <div className={s.bar}>
-          <ShellRequest lang={lang} short />
-        </div>
       </body>
     </html>
   );

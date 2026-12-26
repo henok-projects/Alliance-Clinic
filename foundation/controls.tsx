@@ -227,7 +227,7 @@ export function Journey({ lang }: Props) {
     };
   }, []);
   return (
-    <section className={s.journey} ref={root}>
+    <section className={s.journey} data-visit-path ref={root}>
       <div className={s.wrap}>
         <div>
           <h2>{c.journey}</h2>

@@ -132,9 +132,6 @@ export function Footer({ lang }: { lang: Lang }) {
         <a href="#top">{c.top} ↑</a>
       </div>
       <div className={s.shortcuts}>
-        <a href={"tel:" + clinic.phone} aria-label={c.call} title={c.phone}>
-          <Icon name="phone" size={25} />
-        </a>
         <Panel lang={lang} replies={answers(lang)} />
       </div>
     </footer>
