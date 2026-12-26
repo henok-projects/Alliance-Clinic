@@ -10,5 +10,5 @@ Alliance-Rebuild.md
 Alliance-Rebuild.zip
 *.tsbuildinfo
 next-env.d.ts
-
+previews/**
 .alliance-runtime/

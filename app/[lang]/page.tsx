@@ -42,6 +42,15 @@ export default async function Home({ params }: Props) {
   return (
     <main id="main">
       <div className={s.hero} data-home="true" data-ring-hero>
+        <div className={s.heroPhoto} data-hero-photo aria-hidden="true">
+          <Image
+            src="/alliance/clinic-2.jpg"
+            alt=""
+            fill
+            sizes="(max-width:760px) 100vw, 65vw"
+            fetchPriority="low"
+          />
+        </div>
         <div className={s.intro}>
           <div className={s.motto}>{c.motto}</div>
           <h1>

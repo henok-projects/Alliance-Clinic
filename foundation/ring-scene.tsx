@@ -95,7 +95,9 @@ function Sculpture({ host, onFail }: StageProps) {
     dot = useRef<Mesh>(null);
   const { camera, size, gl, invalidate } = useThree();
   const anim = useRef({
-    elapsed: 0,
+    start: 0,
+    duration: 4000,
+    queued: false,
     lastTrace: -1,
     visible: false,
     scroll: 0,
@@ -112,6 +114,17 @@ function Sculpture({ host, onFail }: StageProps) {
       hero = host.closest<HTMLElement>("[data-ring-hero]")!,
       target = document.querySelector<HTMLElement>("[data-visit-path] li")!,
       path = host.querySelector("path")!;
+    function begin() {
+      a.start = performance.now();
+      a.duration = Number(host.dataset.duration || 4000);
+      a.lastTrace = -1;
+      a.queued = false;
+      invalidate();
+    }
+    function replay() {
+      a.queued = true;
+      if (a.scroll < 0.04) begin();
+    }
     function update() {
       const rect = host.getBoundingClientRect();
       a.visible = rect.bottom > 0 && rect.top < innerHeight && !document.hidden;
@@ -126,6 +139,7 @@ function Sculpture({ host, onFail }: StageProps) {
         ),
       );
       a.scroll = Math.min(1, progress * 1.25);
+      if (a.queued && a.scroll < 0.04) begin();
       const dest = target.getBoundingClientRect(),
         x = dest.left + 24 - rect.left,
         y = dest.top - rect.top;
@@ -147,11 +161,14 @@ function Sculpture({ host, onFail }: StageProps) {
       invalidate();
     }
     function pointer(e: PointerEvent) {
-      if (e.pointerType !== "mouse" || !a.visible || a.elapsed < 4) return;
+      if (e.pointerType !== "mouse" || !a.visible || a.lastTrace < 1) return;
       a.x = (e.clientY / innerHeight - 0.5) * 0.16;
       a.y = (e.clientX / innerWidth - 0.5) * 0.22;
       invalidate();
     }
+    a.start = Number(host.dataset.sweep || 0);
+    a.duration = Number(host.dataset.duration || 4000);
+    host.addEventListener("sweep", replay);
     update();
     window.addEventListener("scroll", update, true);
     window.addEventListener("resize", update);
@@ -159,6 +176,7 @@ function Sculpture({ host, onFail }: StageProps) {
     window.addEventListener("pointermove", pointer);
     gl.domElement.addEventListener("webglcontextlost", onFail);
     return () => {
+      host.removeEventListener("sweep", replay);
       window.removeEventListener("scroll", update, true);
       window.removeEventListener("resize", update);
       document.removeEventListener("visibilitychange", update);
@@ -170,13 +188,13 @@ function Sculpture({ host, onFail }: StageProps) {
       instruments.forEach((mesh) => mesh.dispose());
     };
   }, [host, invalidate, gl, onFail, geometry, instruments]);
-  useFrame((_, dt) => {
+  useFrame(() => {
     const a = anim.current;
     if (!a.visible) return;
-    // Keep scroll and introduction independent. A wheel tick must not skip the sequence.
-    if (a.lastTrace >= 0)
-      a.elapsed = Math.min(4, a.elapsed + Math.min(dt, 0.1));
-    const t = a.elapsed / 4,
+    // Share the poster timeline. A slow chunk must not start a second intro.
+    const t = a.start
+        ? Math.min(1, (performance.now() - a.start) / a.duration)
+        : 1,
       u = a.scroll;
     const head = Math.max(a.lastTrace, t, MathUtils.smoothstep(u, 0, 0.65));
     if (head !== a.lastTrace) {
@@ -202,8 +220,7 @@ function Sculpture({ host, onFail }: StageProps) {
             0.1 * Math.exp(-Math.pow((head - [0.19, 0.47, 0.77][i]) * 13, 2))),
       );
     });
-    if (head === 1) a.elapsed = 4;
-    else invalidate();
+    if (head < 1) invalidate();
   });
   return (
     <>

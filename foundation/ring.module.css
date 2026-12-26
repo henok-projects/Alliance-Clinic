@@ -46,3 +46,29 @@
     margin: 0 auto;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-sweep]:not([data-live])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        104deg,
+        transparent 39%,
+        #fffc 49%,
+        transparent 60%
+      )
+      100% 0 / 300% 100% no-repeat;
+    mix-blend-mode: soft-light;
+    animation: glance var(--sweep-time) ease-out both;
+    pointer-events: none;
+  }
+}
+@keyframes glance {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

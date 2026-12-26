@@ -1,3 +1,4 @@
+const fs = require("node:fs");
 const { chromium } = require("playwright-core"),
   sharp = require("sharp"),
   assert = require("node:assert/strict");
@@ -11,7 +12,9 @@ const { chromium } = require("playwright-core"),
       viewport: { width: 1440, height: 940 },
       deviceScaleFactor: 2,
     });
-    p.on("pageerror", (e) => { throw e });
+    p.on("pageerror", (e) => {
+      throw e;
+    });
     p.on("console", (m) => {
       console.log(m.text().slice(0, 320));
     });
@@ -28,15 +31,29 @@ const { chromium } = require("playwright-core"),
     await p.waitForSelector("[data-live]", { timeout: 25000 });
     const snap = async (name) =>
       p.screenshot({ path: "previews/ring/" + name + ".png", scale: "css" });
-    await p.waitForSelector('[data-step="2"]', { timeout: 14000 });
+    await p.waitForFunction(() =>
+      ["2", "3", "0"].includes(
+        document.querySelector("[data-ring-hero]").dataset.step,
+      ),
+    );
     await snap("drawing");
     await p.waitForSelector('[data-step="0"]', { timeout: 14000 });
     await p.waitForTimeout(450);
-    if (process.argv.includes("--poster"))
-      await sharp(await stage.screenshot())
+    if (process.argv.includes("--poster")) {
+      const transparent = await p.addStyleTag({
+        content:
+          "html, body, [data-ring-hero] {background: transparent !important} [data-hero-photo], [data-alliance-ring]>img {visibility:hidden!important}",
+      });
+      const poster = await sharp(
+        await stage.screenshot({ omitBackground: true }),
+      )
         .resize(1200, 1200)
-        .webp({ quality: 94 })
-        .toFile("public/alliance/ring.webp");
+        .webp({ quality: 83, alphaQuality: 75, effort: 6 })
+        .toBuffer();
+      assert.equal((await sharp(poster).metadata()).hasAlpha, true);
+      fs.writeFileSync("public/alliance/ring.webp", poster);
+      await transparent.evaluate((node) => node.remove());
+    }
     await snap("desktop");
     await p.evaluate(() => scrollTo(0, 488));
     await p.waitForTimeout(450);
