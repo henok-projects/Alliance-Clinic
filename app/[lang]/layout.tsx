@@ -116,6 +116,9 @@ export default async function Layout({
                 </span>
               </a>
               <nav>
+                <a className={s.homeLink} aria-current="page" href={"/" + lang}>
+                  {lang === "am" ? "መነሻ" : "Home"}
+                </a>
                 {routes.map((r, i) => (
                   <a key={r} href={"/" + lang + r}>
                     {c.nav[i]}

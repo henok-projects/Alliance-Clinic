@@ -837,7 +837,7 @@
 .brand strong {
   display: block;
   font:
-    700 1.63rem/1.08 var(--body),
+    700 1.36rem/1.08 var(--body),
     var(--am-body),
     sans-serif;
   letter-spacing: 0.1em;
@@ -891,7 +891,7 @@
     width: clamp(38px, 11vw, 54px);
   }
   .brand strong {
-    font-size: clamp(1rem, 4.6vw, 1.35rem);
+    font-size: clamp(0.94rem, 4vw, 1.14rem);
   }
   .brand small {
     font-size: clamp(11px, 2.85vw, 14px);
@@ -995,19 +995,13 @@
   pointer-events: none;
   overflow: hidden;
   z-index: -1;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 5%,
-    black 28%,
-    black 74%,
-    transparent 99%
-  );
+  mask-image: linear-gradient(to bottom, black 0%, black 74%, transparent 99%);
 }
 .heroPhoto img {
   object-fit: cover;
   object-position: center 42%;
-  filter: grayscale(100%);
-  opacity: 0.16;
+  filter: grayscale(72%);
+  opacity: 0.24;
 }
 .heroPhoto::after {
   content: "";
@@ -1024,7 +1018,7 @@
 }
 @media (max-width: 760px) {
   .heroPhoto img {
-    opacity: 0.105;
+    opacity: 0.17;
     object-position: 44% center;
   }
   .heroPhoto::after {
@@ -1164,4 +1158,38 @@
   .hero:has([data-live]) + .journey .wrap > div {
     padding-left: 56px;
   }
+}
+
+.root .header .homeLink {
+  display: none;
+}
+.root .header .wrap > nav a:lang(en) {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+.root .header .wrap > .primary {
+  border-radius: 999px;
+}
+/* The home navigation shares the hero photo and paper background. */
+.root .viewport:has(.hero) .header {
+  background: transparent;
+  color: var(--ink);
+  border-bottom: 1px solid #183b8438;
+}
+.root .viewport:has(.hero) .header .homeLink {
+  display: inline-flex;
+  color: var(--crimson);
+}
+.root .viewport:has(.hero) .header .wrap > .primary {
+  background: var(--alliance-blue);
+  color: white;
+  border-color: var(--alliance-blue);
+  padding-inline: 20px;
+}
+.root .viewport:has(.hero) .header .wrap > .primary:hover {
+  background: var(--action);
+  border-color: var(--action);
+  text-decoration: none;
 }
