@@ -995,34 +995,26 @@
   pointer-events: none;
   overflow: hidden;
   z-index: -1;
-  mask-image: linear-gradient(to bottom, black 0%, black 74%, transparent 99%);
+  background: #091d39;
 }
 .heroPhoto img {
   object-fit: cover;
   object-position: center 42%;
-  filter: grayscale(38%);
-  opacity: 0.48;
 }
 .heroPhoto::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    100deg,
-    #faf7f2b8 0%,
-    #faf7f2a6 26%,
-    #faf7f220 52%,
-    #faf7f272 78%,
-    #faf7f230
-  );
+  background:
+    linear-gradient(#07182fc9, transparent 24%, transparent 64%, #052342c9),
+    linear-gradient(95deg, #061936db, #081d3cb5 40%, #0c1c3a22 74%);
 }
 @media (max-width: 760px) {
   .heroPhoto img {
-    opacity: 0.36;
     object-position: 44% center;
   }
   .heroPhoto::after {
-    background: linear-gradient(#faf7f29c, #faf7f27a 38%, #faf7f222 58%, #faf7f2a0 90%);
+    background: linear-gradient(#061936d9, #081d3cb8 56%, #081d3c33 81%, #052342aa);
   }
 }
 .intro {
@@ -1062,10 +1054,10 @@
 .hero[data-step="1"] span:nth-of-type(1),
 .hero[data-step="2"] span:nth-of-type(2),
 .hero[data-step="3"] span:nth-of-type(3) {
-  color: #a7192d;
+  color: #ffc0ca;
 }
 .root .hero h1 em {
-  color: var(--alliance-blue);
+  color: #c4e1ff;
 }
 .hero .hours {
   font-size: 0.95rem;
@@ -1175,12 +1167,33 @@
 /* The home navigation shares the hero photo and paper background. */
 .root .viewport:has(.hero) .header {
   background: transparent;
-  color: var(--ink);
-  border-bottom: 1px solid #183b8438;
+  color: white;
+  border-bottom: 1px solid #ffffff47;
+}
+.root .viewport:has(.hero) .header :is(.brand strong, .brand small, .wrap > nav a, .switcher, summary),
+.root .hero :is(h1, .motto, .hours, .hours small, .hours strong, .hours svg, .hours a) {
+  color: white;
+}
+.root .viewport:has(.hero) .header .brand img {
+  background: white;
+  border-radius: 50%;
 }
 .root .viewport:has(.hero) .header .homeLink {
   display: inline-flex;
-  color: var(--crimson);
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.65em;
+}
+.root .hero .actions a {
+  border-radius: 999px;
+}
+.root .hero .actions .secondary {
+  color: white;
+  border-color: #ffffffbd;
+  background: #06193644;
+}
+.root .hero .actions .secondary:hover {
+  background: var(--alliance-blue);
 }
 .root .viewport:has(.hero) .header .wrap > .primary {
   background: var(--alliance-blue);
@@ -1192,4 +1205,81 @@
   background: var(--action);
   border-color: var(--action);
   text-decoration: none;
+}
+
+.root .hero h1 .ending {
+  position: relative;
+}
+.ending b {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.reserved {
+  opacity: 0;
+}
+.typing {
+  position: absolute;
+  inset: 0;
+}
+.typing::after {
+  content: "";
+  display: inline-block;
+  vertical-align: -0.06em;
+  width: 2px;
+  height: 0.82em;
+  margin-left: 0.06em;
+  background: currentColor;
+  animation: caret 850ms steps(2, end) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reserved { opacity: 1; }
+  .typing { display: none; }
+}
+
+.opening {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    background: #faf7f2;
+    color: #183b84;
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: 0.18em;
+    transition: opacity 240ms ease, visibility 240ms;
+    /* Release the page even if hydration stalls. */
+    animation: revealHome 240ms 1.8s forwards;
+  }
+  .opening::before {
+    content: "";
+    width: 52px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid #183b8422;
+    border-top-color: #183b84;
+    border-right-color: #a7192d;
+    animation: turnRing 900ms linear infinite;
+  }
+  .opening:has(+ .hero[data-ready]),
+  .root:focus-within .opening {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@keyframes turnRing {
+  to { transform: rotate(1turn); }
+}
+@keyframes revealHome {
+  to { opacity: 0; visibility: hidden; }
 }

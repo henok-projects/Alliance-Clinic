@@ -15,7 +15,7 @@ export function answers(lang: Lang): Reply[] {
     .join("\n");
   return [
     {
-      answer: schedule + "\n" + c.confirm,
+      answer: [schedule, c.urgentVisit, c.afterHours].join("\n"),
       href: "tel:" + clinic.phone,
       label: clinic.number,
     },

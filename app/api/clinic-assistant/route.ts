@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     exact >= 0
       ? exact
       : [
-          /\b(hours?|open(?:ing)?|closed?|closing|times?|schedule)\b|ሰዓት/i,
+          /\b(24[ /-]?(?:7|hrs?)|walk[ -]?ins?|urgent|hours?|open(?:ing)?|closed?|closing|times?|schedule)\b|ሰዓት|ያለቀጠሮ|አስቸኳይ/i,
           /\b(location|address|directions?|map|located)\b|አቅጣጫ|የት|አድራሻ/i,
           /appointment|book|ቀጠሮ/i,
           /service|test|scan|lab|አገልግሎት|ምርመራ/i,

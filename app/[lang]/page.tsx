@@ -1,3 +1,4 @@
+import { TypedEnding } from "@/foundation/typed-ending";
 import { metadataFor } from "@/foundation/metadata";
 export const generateMetadata = metadataFor("home");
 import { Metrics, Directory } from "@/foundation/overview";
@@ -41,14 +42,17 @@ export default async function Home({ params }: Props) {
   );
   return (
     <main id="main">
+      <div className={s.opening} aria-hidden="true">
+        <span>{lang === "am" ? "አላያንስ" : "ALLIANCE"}</span>
+      </div>
       <div className={s.hero} data-home="true" data-ring-hero>
         <div className={s.heroPhoto} data-hero-photo aria-hidden="true">
           <Image
             src="/alliance/clinic-2.jpg"
             alt=""
             fill
-            sizes="(max-width:760px) 100vw, 65vw"
-            fetchPriority="low"
+            sizes="100vw"
+            loading="eager"
           />
         </div>
         <div className={s.intro}>
@@ -64,7 +68,7 @@ export default async function Home({ params }: Props) {
                 <span>ምክክር</span>፣ <span>ምርመራ</span>ና <span>ክትትል</span>
               </>
             )}{" "}
-            <em>{c.accent}</em>
+            <TypedEnding key={lang} lang={lang} text={c.accent} />
           </h1>
           {actions}
           <Hours lang={lang} />

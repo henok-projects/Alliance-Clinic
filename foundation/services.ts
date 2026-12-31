@@ -1,3 +1,4 @@
+import { copy } from "./content";
 import { categories } from "./catalog";
 
 export type Category = (typeof categories)[number];
@@ -46,8 +47,7 @@ export const services: Service[] = [
     related: ["diagnostics", "specialist-consultations"],
     en: {
       name: "Urgent care during clinic hours",
-      summary:
-        "Assessment and treatment for urgent concerns during scheduled clinic hours.",
+      summary: copy.en.urgentVisit + " " + copy.en.afterHours,
       includes: [
         "Urgent assessment",
         "Injury and illness care",
@@ -59,7 +59,7 @@ export const services: Service[] = [
     },
     am: {
       name: "የአስቸኳይ ሕክምና አገልግሎት",
-      summary: "በክሊኒኩ የሥራ ሰዓት ለአስቸኳይ የጤና ችግሮች ምርመራና ሕክምና።",
+      summary: copy.am.urgentVisit + " " + copy.am.afterHours,
       includes: [
         "አስቸኳይ ምርመራ",
         "የጉዳትና የበሽታ ሕክምና",

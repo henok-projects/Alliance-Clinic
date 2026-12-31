@@ -39,6 +39,8 @@ export const copy = {
     from: "Today from",
     next: "Next opening",
     confirm: "Call to confirm",
+    urgentVisit: "For urgent concerns during clinic hours, come in without an appointment.",
+    afterHours: "Outside clinic hours, call our staff before coming in. No booking is needed.",
     clock: "Ethiopian time",
     care: "Find care",
     search: "Search in English or Amharic",
@@ -90,7 +92,7 @@ export const copy = {
     faqs: [
       [
         "Do I need an appointment?",
-        "We recommend requesting a visit in advance. Call to ask about walking in during clinic hours.",
+        "For routine visits, we recommend booking ahead. For urgent concerns, you can walk in during clinic hours.",
       ],
       [
         "Can I arrange a test or scan?",
@@ -124,6 +126,8 @@ export const copy = {
     from: "ዛሬ ከ",
     next: "ቀጣዩ የመክፈቻ ጊዜ",
     confirm: "ለማረጋገጥ ይደውሉ",
+    urgentVisit: "አስቸኳይ ጉዳይ ካለዎት በክሊኒኩ የሥራ ሰዓት ያለቀጠሮ ይምጡ።",
+    afterHours: "ከሥራ ሰዓት ውጭ ከመምጣትዎ በፊት ለሠራተኞቻችን ይደውሉ። ቀጠሮ መያዝ አያስፈልግም።",
     clock: "በኢትዮጵያ ሰዓት",
     care: "አገልግሎት ይፈልጉ",
     search: "በአማርኛ ወይም በእንግሊዝኛ",
@@ -163,7 +167,7 @@ export const copy = {
     items: "የቀድሞ ምርመራ ውጤቶችን፣ የመድኃኒት ዝርዝርን፣ የሪፈራል ወረቀትና ጥያቄዎችዎን ይዘው ይምጡ።",
     closing: "ጉብኝትዎን አብረን እናቅድ።",
     faqs: [
-      ["ቀጠሮ ያስፈልገኛል?", "ቀደም ብለው ቀጠሮ እንዲጠይቁ እንመክራለን። ያለቀጠሮ ለመምጣት በሥራ ሰዓት ይደውሉ።"],
+      ["ቀጠሮ ያስፈልገኛል?", "ለመደበኛ ጉብኝት ቀድመው ቀጠሮ እንዲይዙ እንመክራለን። ለአስቸኳይ ጉዳይ በሥራ ሰዓት ያለቀጠሮ ይምጡ።"],
       [
         "ምርመራ ማድረግ እችላለሁ?",
         "አዎ። ስለ ላቦራቶሪ፣ አልትራሳውንድና ኤክስሬይ ምርመራ እንዲሁም ስለ ዝግጅት ይደውሉልን።",

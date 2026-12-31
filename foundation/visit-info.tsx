@@ -32,6 +32,8 @@ export function VisitInfo({
               {clinic.hours.week[i].map((h) => time(h, lang)).join(" – ")}
             </p>
           ))}
+          <p>{c.urgentVisit} {c.afterHours}</p>
+          <a href={"tel:" + clinic.phone}>{c.phone} {clinic.number}</a>
         </div>
         <div>
           <Icon name="file" size={32} />

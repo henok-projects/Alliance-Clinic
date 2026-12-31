@@ -33,9 +33,9 @@ export function Ring() {
     // Wait briefly for the visible artwork and type, never for below-fold assets.
     const photo = hero.querySelector<HTMLImageElement>("[data-hero-photo] img");
     const ready = Promise.race([
-      Promise.allSettled([document.fonts.ready, photo?.decode()]),
+      Promise.allSettled([document.fonts.ready, photo?.decode(), poster.decode()]),
       new Promise<void>((resolve) => {
-        deadline = window.setTimeout(resolve, 900);
+        deadline = window.setTimeout(resolve, 1800);
       }),
     ]);
     function play() {
@@ -138,8 +138,11 @@ export function Ring() {
       { threshold: [0, 0.2, 0.5] },
     );
     observer.observe(node);
-    Promise.allSettled([poster.decode(), ready]).then(() => {
+    ready.then(() => {
       if (!active) return;
+      clearTimeout(deadline);
+      hero.dataset.ready = "";
+      hero.dispatchEvent(new Event("hero-ready"));
       decoded = true;
       if (inView) load();
       play();

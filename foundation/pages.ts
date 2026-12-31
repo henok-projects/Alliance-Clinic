@@ -1,4 +1,4 @@
-import { copy, type Lang } from "./content";
+import { clinic, copy, type Lang } from "./content";
 export const language = (value: string): Lang => (value === "am" ? "am" : "en");
 export const profiles: {
   name: string;
@@ -103,10 +103,7 @@ export function faq(lang: Lang) {
     [am ? "ምን አገልግሎቶች አሉ?" : "What services are available?", c.all],
     [
       am ? "የአስቸኳይ ሕክምና አገልግሎት አለ?" : "What about urgent care or emergencies?",
-      (am
-        ? "አስቸኳይ ምርመራ በሥራ ሰዓት ብቻ ይሰጣል። "
-        : "Urgent assessment is available during clinic hours only. ") +
-        emergency[lang],
+      [emergency[lang], c.urgentVisit, c.afterHours, clinic.number].join(" "),
     ],
   ];
 }
