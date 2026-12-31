@@ -1,6 +1,6 @@
 import { clinic } from "./content";
 import { categories } from "./catalog";
-const { zone, week, overrides } = clinic.hours;
+const { zone, week, overrides } = clinic.appointmentHours;
 export function today(now = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: zone,

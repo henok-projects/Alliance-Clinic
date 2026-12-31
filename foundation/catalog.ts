@@ -29,7 +29,7 @@ export const catalog = [
   },
   {
     id: 3,
-    en: "Urgent assessment during clinic hours",
+    en: "24/7 urgent assessment",
     am: "የድንገተኛ ህክምና",
     category: "urgent-care",
     synonyms: "emergency",

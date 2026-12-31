@@ -123,7 +123,7 @@ export function page(name: PageName) {
                   <Finder lang={lang} />
                 </div>
               </section>
-              <Directory lang={lang} />
+              <Directory lang={lang} featured />
               <div className={s.band}>
                 <div className={s.index}>
                   <h2>{t.browse}</h2>
@@ -251,11 +251,7 @@ export function page(name: PageName) {
       <main id="main" className={s.main}>
         <Banner
           lang={lang}
-          title={
-            service?.id === "urgent-care" && lang === "am"
-              ? "አስቸኳይ ሕክምና በሥራ ሰዓት ብቻ"
-              : title
-          }
+          title={title}
           label={
             service ? <a href={base + "/services"}>← {c.nav[0]}</a> : c.city
           }

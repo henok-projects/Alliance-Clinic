@@ -233,8 +233,10 @@ function Sculpture({ host, onFail }: StageProps) {
           ref={band}
           args={[geometry]}
           onAfterRender={() => {
-            if (anim.current.lastTrace >= 0 && host.dataset.live === undefined)
+            if (anim.current.lastTrace >= 0 && host.dataset.live === undefined) {
               host.dataset.live = "";
+              host.dispatchEvent(new Event("ring-frame"));
+            }
           }}
         >
           <meshStandardMaterial

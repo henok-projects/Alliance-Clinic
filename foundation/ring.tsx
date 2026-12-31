@@ -13,7 +13,10 @@ export type StageProps = { host: HTMLDivElement; onFail: () => void };
 export function Ring() {
   const host = useRef<HTMLDivElement>(null);
   const [Stage, setStage] = useState<ComponentType<StageProps>>();
-  const fail = useCallback(() => setStage(undefined), []);
+  const fail = useCallback(() => {
+    setStage(undefined);
+    host.current?.dispatchEvent(new Event("ring-fallback"));
+  }, []);
   useEffect(() => {
     const node = host.current!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,10 +35,21 @@ export function Ring() {
       deadline = 0;
     // Wait briefly for the visible artwork and type, never for below-fold assets.
     const photo = hero.querySelector<HTMLImageElement>("[data-hero-photo] img");
+    // Warm up WebGL alongside the images. Import completion alone does not
+    // mean the shaders have compiled or that a frame has been drawn.
+    let finishScene: () => void;
+    const scene = new Promise<void>((resolve) => {
+      finishScene = resolve;
+    });
+    function sceneReady() {
+      finishScene();
+    }
+    node.addEventListener("ring-frame", sceneReady);
+    node.addEventListener("ring-fallback", sceneReady);
     const ready = Promise.race([
-      Promise.allSettled([document.fonts.ready, photo?.decode(), poster.decode()]),
+      Promise.allSettled([document.fonts.ready, photo?.decode(), poster.decode(), scene]),
       new Promise<void>((resolve) => {
-        deadline = window.setTimeout(resolve, 1800);
+        deadline = window.setTimeout(resolve, 3000);
       }),
     ]);
     function play() {
@@ -85,28 +99,28 @@ export function Ring() {
       }
     }
     function load() {
+      if (started || !active) return;
       if (
-        started ||
-        !active ||
         motion.matches ||
         device.connection?.saveData ||
         /2g/.test(device.connection?.effectiveType || "") ||
         (device.deviceMemory ?? 8) <= 4 ||
         (device.hardwareConcurrency || 8) < 4
       )
-        return;
+        return sceneReady();
       const gl = document.createElement("canvas").getContext("webgl2");
-      if (!gl) return;
+      if (!gl) return sceneReady();
       gl.getExtension("WEBGL_lose_context")?.loseContext();
       started = true;
       import("./ring-scene")
         .then((mod) => {
           if (active && !motion.matches) setStage(() => mod.RingScene);
         })
-        .catch(() => {});
+        .catch(sceneReady);
     }
     function change() {
       if (motion.matches) {
+        sceneReady();
         clearTimeout(timeout);
         delete node.dataset.sweep;
         delete hero.dataset.step;
@@ -132,7 +146,8 @@ export function Ring() {
       ([entry]) => {
         inView = entry.intersectionRatio >= 0.5;
         if (entry.intersectionRatio < 0.2) armed = true;
-        if (entry.isIntersecting && decoded) load();
+        if (entry.isIntersecting) load();
+        else sceneReady();
         play();
       },
       { threshold: [0, 0.2, 0.5] },
@@ -141,11 +156,10 @@ export function Ring() {
     ready.then(() => {
       if (!active) return;
       clearTimeout(deadline);
+      decoded = true;
+      play();
       hero.dataset.ready = "";
       hero.dispatchEvent(new Event("hero-ready"));
-      decoded = true;
-      if (inView) load();
-      play();
     });
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("pageshow", restore);
@@ -153,6 +167,8 @@ export function Ring() {
     return () => {
       active = false;
       clearTimeout(deadline);
+      node.removeEventListener("ring-frame", sceneReady);
+      node.removeEventListener("ring-fallback", sceneReady);
       observer.disconnect();
       clearTimeout(timeout);
       document.removeEventListener("visibilitychange", visibility);

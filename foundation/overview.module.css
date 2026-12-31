@@ -117,3 +117,105 @@ section.list {
     gap: 26px;
   }
 }
+
+section.featured {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(20px, 3vh, 40px);
+  padding-block: clamp(24px, 4vh, 64px);
+  background: #091c3a;
+  color: white;
+}
+.featured > img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 24%;
+}
+.featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, #061735ba, #0b2957cf 55%, #061735ed);
+}
+section.featured h2 {
+  width: var(--frame);
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-align: center;
+}
+.featured ol {
+  width: var(--frame);
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(10, auto);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3%;
+  padding: 0;
+  list-style: none;
+}
+.featured li {
+  border-top: 1px solid #ffffff47;
+}
+.featured li a {
+  display: flex;
+  gap: 10px;
+  height: 100%;
+  align-items: baseline;
+  padding: clamp(6px, 1vh, 14px) 2px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.featured b {
+  min-width: 1.6em;
+  color: #ffbcc6;
+  font-family: var(--body);
+}
+.featured small {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e0ebff;
+}
+.featured li a:is(:hover, :focus-visible) {
+  background: #ffffff19;
+  color: white;
+  text-decoration: underline;
+  outline-color: white;
+}
+@media (max-width: 1050px) {
+  .featured ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(15, auto);
+  }
+}
+@media (max-width: 700px) {
+  .featured ol {
+    display: block;
+  }
+  .featured > img {
+    height: 100vh !important;
+    object-position: center top;
+    mask-image: linear-gradient(black 65%, transparent);
+  }
+}
+@media (min-width: 1051px) {
+  section.featured {
+    padding-block: 1.5vh;
+    gap: 2vh;
+  }
+  .featured li a {
+    padding-block: clamp(4px, 0.65vh, 12px);
+  }
+  .featured li a :is(span, b, small) {
+    line-height: 1.35;
+  }
+}

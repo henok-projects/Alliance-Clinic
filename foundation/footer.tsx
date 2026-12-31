@@ -3,7 +3,6 @@ import { Panel } from "./panel";
 import Image from "next/image";
 import Icon from "@/components/icons";
 import { clinic, copy, type Lang } from "./content";
-import { time } from "./hours";
 import { categories } from "./catalog";
 import s from "./footer.module.css";
 const labels = {
@@ -114,15 +113,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <div>
             <Icon name="clock" />
             <div>
-              {lang === "am" && <small>{c.clock}</small>}
-              {([1, 6] as const).map((d) => (
-                <div key={d}>
-                  {d === 1 ? c.week : c.sat} ·{" "}
-                  {clinic.hours.week[d]
-                    .map((hour) => time(hour, lang))
-                    .join(" – ")}
-                </div>
-              ))}
+              <strong>{c.schedule}</strong>
             </div>
           </div>
         </div>

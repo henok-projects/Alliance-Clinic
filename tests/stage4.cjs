@@ -22,15 +22,14 @@ try {
   const { today, slots, ethiopic, invalidField } = require(
     join(dir, "booking.js"),
   );
-  const { time, status } = require(join(dir, "hours.js"));
+  const { time } = require(join(dir, "hours.js"));
   const { normalize, findServices } = require(join(dir, "search.js"));
-  const { clinic } = require(join(dir, "content.js"));
+  const { clinic, copy } = require(join(dir, "content.js"));
   const now = new Date("2030-01-04T21:00:00Z");
   assert.equal(today(now), "2030-01-05");
   assert.equal(today(new Date(+now - 1)), "2030-01-04");
-  assert.match(status(new Date("2030-01-05T12:59:00Z"), "en"), /4:00/);
-  assert.match(status(new Date("2030-01-05T13:00:00Z"), "en"), /Monday/);
-  assert.match(status(new Date("2030-01-06T09:00:00Z"), "en"), /Monday/);
+  assert.equal(copy.en.schedule, "Open 24/7");
+  assert.match(copy.am.schedule, /24 ሰዓት/);
   assert.deepEqual(slots("2030-01-06", now), []);
   assert.equal(slots("2030-01-05", now).at(-1), "15:00");
   assert.equal(slots("2030-01-07", now).at(-1), "17:00");
@@ -39,7 +38,7 @@ try {
     "10:00",
   );
   assert.deepEqual(slots("2030-02-30", now), []);
-  clinic.hours.overrides["2030-01-07"] = null;
+  clinic.appointmentHours.overrides["2030-01-07"] = null;
   assert.deepEqual(slots("2030-01-07", now), []);
   assert.match(ethiopic("2025-09-11"), /2018/);
   assert.match(time(8, "am"), /ጠዋት 2:00/);

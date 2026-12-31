@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { catalog } from "./catalog";
 import type { Lang } from "./content";
 import { Count } from "./count";
@@ -43,9 +44,12 @@ export function Metrics({ lang }: { lang: Lang }) {
     </section>
   );
 }
-export function Directory({ lang }: { lang: Lang }) {
+export function Directory({ lang, featured = false }: { lang: Lang; featured?: boolean }) {
   return (
-    <section className={s.list} id="directory" lang="am">
+    <section className={featured ? s.featured : s.list} id="directory" lang="am">
+      {featured && (
+        <Image src="/alliance/clinic-1.jpg" alt="" fill sizes="100vw" />
+      )}
       <h2>የምንሰጣቸው አገልግሎቶች</h2>
       <ol>
         {catalog.map((item) => (
@@ -82,7 +86,7 @@ const about = {
       "Advanced diagnostic center with digital X-ray and ultrasound equipment",
       "Sterile procedure rooms for minor surgeries and treatments",
       "Fully equipped laboratory for comprehensive testing",
-      "Emergency care unit for urgent medical situations during clinic hours",
+      "24/7 urgent care unit",
       "Comfortable waiting areas designed with patient convenience in mind",
     ],
   },
@@ -101,7 +105,7 @@ const about = {
       "ዲጂታል ኤክስሬይና አልትራሳውንድ ያለው የምርመራ ማዕከል",
       "ለቀላል ቀዶ ሕክምናና ለሌሎች ሕክምናዎች ከጀርም የጸዱ ክፍሎች",
       "ለአጠቃላይ ምርመራ የተሟላ ላቦራቶሪ",
-      "በሥራ ሰዓት አስቸኳይ ሕክምና የሚሰጥ ክፍል",
+      "በቀን 24 ሰዓት አስቸኳይ ሕክምና የሚሰጥ ክፍል",
       "ለታካሚዎች ምቾት የተዘጋጁ መጠበቂያ ቦታዎች",
     ],
   },

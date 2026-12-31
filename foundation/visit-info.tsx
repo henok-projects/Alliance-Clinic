@@ -1,7 +1,6 @@
 import Icon from "@/components/icons";
 import { text } from "./pages";
 import { copy, clinic, type Lang } from "./content";
-import { time } from "./hours";
 import s from "./home.module.css";
 export function VisitInfo({
   lang,
@@ -24,14 +23,6 @@ export function VisitInfo({
         <div>
           <Icon name="clock" size={32} />
           <h3>{c.schedule}</h3>
-          {lang === "am" && <small>{c.clock}</small>}
-          {([1, 6] as const).map((i) => (
-            <p key={i}>
-              {i === 1 ? c.week : c.sat}
-              <br />
-              {clinic.hours.week[i].map((h) => time(h, lang)).join(" – ")}
-            </p>
-          ))}
           <p>{c.urgentVisit} {c.afterHours}</p>
           <a href={"tel:" + clinic.phone}>{c.phone} {clinic.number}</a>
         </div>

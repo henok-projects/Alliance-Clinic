@@ -46,7 +46,7 @@ export const services: Service[] = [
     verified: false,
     related: ["diagnostics", "specialist-consultations"],
     en: {
-      name: "Urgent care during clinic hours",
+      name: "24/7 urgent care",
       summary: copy.en.urgentVisit + " " + copy.en.afterHours,
       includes: [
         "Urgent assessment",
@@ -58,7 +58,7 @@ export const services: Service[] = [
       ],
     },
     am: {
-      name: "የአስቸኳይ ሕክምና አገልግሎት",
+      name: "የ24 ሰዓት አስቸኳይ ሕክምና",
       summary: copy.am.urgentVisit + " " + copy.am.afterHours,
       includes: [
         "አስቸኳይ ምርመራ",

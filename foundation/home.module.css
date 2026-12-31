@@ -1258,7 +1258,7 @@
     letter-spacing: 0.18em;
     transition: opacity 240ms ease, visibility 240ms;
     /* Release the page even if hydration stalls. */
-    animation: revealHome 240ms 1.8s forwards;
+    animation: revealHome 240ms 5s forwards;
   }
   .opening::before {
     content: "";
@@ -1282,4 +1282,20 @@
 }
 @keyframes revealHome {
   to { opacity: 0; visibility: hidden; }
+}
+
+.hours > div > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+.hours > div > strong::after {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent);
 }

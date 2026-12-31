@@ -130,7 +130,7 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
-      <Directory lang={lang} />
+      <Directory lang={lang} featured />
       <VisitInfo lang={lang} link />
       <section className={s.reach}>
         <div className={s.wrap}>

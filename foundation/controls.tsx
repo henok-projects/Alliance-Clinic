@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import { normalize, findServices } from "./search";
 import { clinic, copy, routes, type Lang } from "./content";
-import { status } from "./hours";
 import s from "./home.module.css";
 type Props = { lang: Lang };
 export function Switch({ lang }: Props) {
@@ -73,13 +72,6 @@ export function Menu({ lang }: Props) {
   );
 }
 export function Hours({ lang }: Props) {
-  const [text, set] = useState("");
-  useEffect(() => {
-    const update = () => set(status(new Date(), lang));
-    update();
-    const id = setInterval(update, 30000);
-    return () => clearInterval(id);
-  }, [lang]);
   const c = copy[lang];
   return (
     <div className={s.hours}>
@@ -95,11 +87,9 @@ export function Hours({ lang }: Props) {
         <path d="M12 6v6l4 2" />
       </svg>
       <div>
-        <strong>{text || c.schedule}</strong>
+        <strong>{c.schedule}</strong>
         <small>
-          {text ? c.schedule + " · " : ""}
-          {lang === "am" && c.clock + " · "}
-          <a href={"tel:" + clinic.phone}>{c.confirm}</a>
+          <a href={"tel:" + clinic.phone}>{c.phone} {clinic.number}</a>
         </small>
       </div>
     </div>
