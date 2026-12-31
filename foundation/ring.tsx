@@ -31,6 +31,7 @@ export function Ring() {
       decoded = false,
       armed = true;
     const hero = node.parentElement!;
+    hero.dataset.preparing = "";
     let timeout = 0,
       deadline = 0;
     // Wait briefly for the visible artwork and type, never for below-fold assets.
@@ -49,7 +50,7 @@ export function Ring() {
     const ready = Promise.race([
       Promise.allSettled([document.fonts.ready, photo?.decode(), poster.decode(), scene]),
       new Promise<void>((resolve) => {
-        deadline = window.setTimeout(resolve, 3000);
+        deadline = window.setTimeout(resolve, 6000);
       }),
     ]);
     function play() {
@@ -166,6 +167,7 @@ export function Ring() {
     motion.addEventListener("change", change);
     return () => {
       active = false;
+      delete hero.dataset.preparing;
       clearTimeout(deadline);
       node.removeEventListener("ring-frame", sceneReady);
       node.removeEventListener("ring-fallback", sceneReady);

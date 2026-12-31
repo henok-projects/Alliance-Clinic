@@ -1258,7 +1258,7 @@
     letter-spacing: 0.18em;
     transition: opacity 240ms ease, visibility 240ms;
     /* Release the page even if hydration stalls. */
-    animation: revealHome 240ms 5s forwards;
+    animation: revealHome 240ms 9s forwards;
   }
   .opening::before {
     content: "";
@@ -1269,6 +1269,9 @@
     border-top-color: #183b84;
     border-right-color: #a7192d;
     animation: turnRing 900ms linear infinite;
+  }
+  .opening:has(+ .hero[data-preparing]) {
+    animation: none;
   }
   .opening:has(+ .hero[data-ready]),
   .root:focus-within .opening {
