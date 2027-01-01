@@ -169,6 +169,29 @@ export function page(name: PageName) {
                 <h2>{lang === "am" ? "ጋለሪ" : "Gallery"}</h2>
                 {photo(1)}
                 {photo(2)}
+                <div className={s.meetings}>
+                  <Image
+                    src="/alliance/meeting.webp"
+                    width={1920}
+                    height={1410}
+                    sizes="(max-width:760px) 90vw, 30vw"
+                    alt={lang === "am" ? "በስብሰባ ጠረጴዛ ዙሪያ የተቀመጡ ሰዎች" : "Group seated around a conference table"}
+                  />
+                  <Image
+                    src="/alliance/new/-2147483648_-210614.jpeg"
+                    width={1080}
+                    height={768}
+                    sizes="(max-width:760px) 90vw, 30vw"
+                    alt={lang === "am" ? "በሰማያዊና ነጭ የግድግዳ ሥዕል ፊት የቆመ ሰው" : "Portrait of a man in front of a blue and white mural"}
+                  />
+                  <Image
+                    src="/alliance/new/IMG_20270101_093021_313.jpg"
+                    width={1080}
+                    height={813}
+                    sizes="(max-width:760px) 90vw, 30vw"
+                    alt={c.discussion}
+                  />
+                </div>
               </div>
               <div className={s.chart} id="organizational-structure">
                 <Icon name="users" size={36} />

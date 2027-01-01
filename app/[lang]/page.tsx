@@ -48,11 +48,11 @@ export default async function Home({ params }: Props) {
       <div className={s.hero} data-home="true" data-ring-hero>
         <div className={s.heroPhoto} data-hero-photo aria-hidden="true">
           <Image
-            src="/alliance/clinic-2.jpg"
+            src="/alliance/meeting.webp"
             alt=""
             fill
             sizes="100vw"
-            loading="eager"
+            preload
           />
         </div>
         <div className={s.intro}>
@@ -93,13 +93,23 @@ export default async function Home({ params }: Props) {
             <p>{t.story}</p>
             <p>{c.facility}</p>
             <a href={"/" + lang + "/about"}>{c.nav[2]} →</a>
-            <Image
-              src="/alliance/clinic-2.jpg"
-              width={230}
-              height={230}
-              alt={c.lab}
-              sizes="230px"
-            />
+            <a className={s.galleryLink} href={base + "/about#gallery"}>
+              <Image
+                src="/alliance/clinic-2.jpg"
+                width={230}
+                height={230}
+                alt={c.lab}
+                sizes="(max-width:760px) 30vw, 180px"
+              />
+              <Image
+                src="/alliance/new/IMG_20270101_093021_313.jpg"
+                width={1080}
+                height={813}
+                alt={c.discussion}
+                sizes="(max-width:760px) 55vw, 350px"
+              />
+              <span>{lang === "am" ? "ጋለሪ" : "View gallery"} →</span>
+            </a>
           </div>
         </div>
       </section>
