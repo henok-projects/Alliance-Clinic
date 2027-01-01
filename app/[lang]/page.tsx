@@ -1,3 +1,4 @@
+import { Slides } from "@/foundation/slides";
 import { TypedEnding } from "@/foundation/typed-ending";
 import { metadataFor } from "@/foundation/metadata";
 export const generateMetadata = metadataFor("home");
@@ -46,15 +47,7 @@ export default async function Home({ params }: Props) {
         <span>{lang === "am" ? "አላያንስ" : "ALLIANCE"}</span>
       </div>
       <div className={s.hero} data-home="true" data-ring-hero>
-        <div className={s.heroPhoto} data-hero-photo aria-hidden="true">
-          <Image
-            src="/alliance/meeting.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            preload
-          />
-        </div>
+        <Slides lang={lang} />
         <div className={s.intro}>
           <div className={s.motto}>{c.motto}</div>
           <h1>

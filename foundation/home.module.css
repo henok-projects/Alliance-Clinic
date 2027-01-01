@@ -1311,3 +1311,69 @@
   background: currentColor;
   box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 16%, transparent);
 }
+
+.hero {
+  padding-bottom: 86px;
+}
+.heroPhoto img[data-photo] {
+  opacity: 0;
+  object-position: center 45%;
+}
+.heroPhoto img:is([data-photo="1"], [data-photo="4"]) {
+  object-position: center 24%;
+}
+.heroPhoto img[data-previous="true"] {
+  opacity: 1;
+}
+.heroPhoto img[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+.heroPhoto::after {
+  z-index: 2;
+}
+.hero .controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  color: white;
+  background: #061936b8;
+  border: 1px solid #ffffff59;
+  border-radius: 40px;
+  padding: 2px 4px 2px 18px;
+  font: 600 0.85rem var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.controls > span {
+  margin-right: 10px;
+}
+.hero .controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  font-size: 1.25rem;
+}
+.hero .controls button:hover {
+  background: #ffffff30;
+}
+.hero .controls button:focus-visible {
+  outline-color: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroPhoto img[data-active="true"] {
+    transition: none;
+  }
+}
+@media (scripting: none) {
+  .hero .controls {
+    display: none;
+  }
+}
